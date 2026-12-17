@@ -2,6 +2,20 @@
 
 A standalone, responsive HTML/CSS/JavaScript authentication UI inspired by the provided liquid-glass login video. No package installation, framework, external font service, or CDN is required.
 
+## Screenshots
+
+### Login Screen
+
+![Liquid Glass Login Screen](screenshots/login-preview.jpg)
+
+### Signup Screen
+
+![Liquid Glass Signup Screen](screenshots/signup-preview.jpg)
+
+## Live Demo
+
+[View Live Website](https://sharibtanweer.github.io/Liquid-Glass-Auth/)
+
 ## Run
 
 1. Extract the ZIP.
