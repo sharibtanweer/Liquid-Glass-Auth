@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sharibtanweer.github.io/Liquid-Glass-Auth/sitemap.xml
