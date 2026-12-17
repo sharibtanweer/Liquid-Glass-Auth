@@ -6,11 +6,11 @@ A standalone, responsive HTML/CSS/JavaScript authentication UI inspired by the p
 
 ### Login Screen
 
-![Liquid Glass Login Screen](screenshots/login-preview.jpg)
+![Liquid Glass Login Screen](screenshots/login-preview.jpeg)
 
 ### Signup Screen
 
-![Liquid Glass Signup Screen](screenshots/signup-preview.jpg)
+![Liquid Glass Signup Screen](screenshots/signup-preview.jpeg)
 
 ## Live Demo
 
