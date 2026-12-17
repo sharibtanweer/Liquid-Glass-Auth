@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d6c6b6">
+  <meta name="description" content="An interactive liquid-glass authentication interface.">
+  <title>Liquid — Welcome</title>
+  <!-- Load the backdrop early so the first visible frame is the empty scene. -->
+  <link rel="preload" href="assets/panorama.jpg" as="image">
+  <script>
+    // Gate the first paint, then replay the entrance on every full page load.
+    // With JS disabled or reduced motion enabled, the normal UI remains visible.
+    (() => {
+      const root = document.documentElement;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      root.classList.add("intro-pending");
+      let started = false;
+      const start = () => {
+        if (started) return;
+        started = true;
+        const card = document.getElementById("auth");
+        if (!card) { root.classList.remove("intro-pending"); return; }
+        // Two paint frames ensure the background is shown before the glass appears.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            root.classList.remove("intro-pending");
+            return;
+          }
+          card.inert = true;
+          root.classList.replace("intro-pending", "intro-playing");
+          let finished = false;
+          const complete = () => {
+            if (finished) return;
+            finished = true;
+            root.classList.remove("intro-playing");
+            card.inert = false;
+            card.removeEventListener("animationend", onEnd);
+          };
+          const onEnd = event => {
+            if (event.animationName === "intro-form" &&
+                event.target.classList.contains("form-zone")) complete();
+          };
+          card.addEventListener("animationend", onEnd);
+          // Safety release if animations are disabled or their end event is missed.
+          window.setTimeout(complete, 2200);
+        }));
+      };
+      window.addEventListener("load", start, { once: true });
+      // An unrelated slow resource must not leave a blank page indefinitely.
+      document.addEventListener("DOMContentLoaded", () => window.setTimeout(start, 2000), { once: true });
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="scenery" aria-hidden="true"></div>
+  <main class="stage">
+    <section class="glass-shell" id="auth" data-mode="login" data-step="1" aria-label="Account access">
+      <div class="glass-rim" aria-hidden="true"></div>
+      <aside class="story" id="story">
+        <div class="story-reflection" aria-hidden="true"></div>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><span>◈</span></span>
+          <span>Liquid<span class="brand-dot">.</span></span>
+        </div>
+        <div class="story-content login-story">
+          <span class="greeting">A little more clarity <span aria-hidden="true">✧</span></span>
+          <h1>Make yourself<br>at home.</h1>
+          <p>Your workspace, saved collections and all the things you love, together in one place.</p>
+          <div class="story-tiles">
+            <div class="mini-glass"><strong>01</strong><span>Your personal<br>workspace</span></div>
+            <div class="mini-glass"><strong>Always</strong><span>In sync<br>with you</span></div>
+            <div class="mini-glass"><strong>Anytime</strong><span>Pick up where<br>you left off</span></div>
+          </div>
+        </div>
+        <div class="story-content register-story" aria-hidden="true">
+          <span class="greeting">A fresh beginning <span aria-hidden="true">✧</span></span>
+          <h1>Start something<br>beautiful.</h1>
+          <p>Set up your space in a few simple steps. Make it yours and get ready to explore.</p>
+          <div class="story-tiles steps" aria-label="Registration progress">
+            <div class="mini-glass current" data-indicator="1"><span class="step-number">1</span><span>Create your<br>account</span></div>
+            <div class="mini-glass" data-indicator="2"><span class="step-number">2</span><span>Complete your<br>profile</span></div>
+            <div class="mini-glass" data-indicator="3"><span class="step-number">3</span><span>You're ready<br>to explore</span></div>
+          </div>
+        </div>
+      </aside>
+      <div class="form-zone">
+        <section class="form-view login-view" aria-labelledby="login-title">
+          <h2 id="login-title">Welcome back</h2>
+          <form id="login-form">
+            <label class="field" for="login-id">Email or username
+              <input id="login-id" name="identifier" type="text" placeholder="name@example.com" autocomplete="username" required>
+            </label>
+            <label class="field" for="login-password">Password
+              <span class="password-field"><input id="login-password" name="password" type="password" placeholder="••••••••••••" autocomplete="current-password" required><button class="eye" type="button" data-password="login-password" aria-label="Show password"></button></span>
+            </label>
+            <div class="form-meta">
+              <label class="remember"><input type="checkbox" name="remember" checked><span>Remember me</span></label>
+              <button class="text-button" type="button" data-dialog="reset">Forgot password?</button>
+            </div>
+            <button type="submit" class="primary"><span class="button-label">Log in</span><span class="spinner" aria-hidden="true"></span></button>
+            <p class="switch-copy">New here? <button type="button" class="text-button" data-switch="signup">Create an account</button></p>
+            <div class="form-status" id="login-status" role="status" aria-live="polite"></div>
+          </form>
+          <div class="separator"><span>or</span></div>
+          <button class="google" type="button" data-google="login"><span class="google-mark" aria-hidden="true">G</span> Continue with Google</button>
+          <p class="legal">By continuing, you agree to our<br><button type="button" class="text-button" data-dialog="privacy">Privacy policy</button> and <button type="button" class="text-button" data-dialog="terms">Terms of service</button>.</p>
+        </section>
+        <section class="form-view signup-view" aria-labelledby="signup-title" inert aria-hidden="true">
+          <form id="signup-form">
+            <div class="signup-step" data-page="1">
+              <h2 id="signup-title">Join us</h2>
+              <label class="field" for="phone">Phone number
+                <span class="phone-field">
+                  <select id="country" name="country" aria-label="Country calling code">
+                    <option value="+91">🇮🇳 +91</option><option value="+1">🇺🇸 +1</option><option value="+44">🇬🇧 +44</option><option value="+61">🇦🇺 +61</option><option value="+971">🇦🇪 +971</option>
+                  </select>
+                  <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="98765 43210" autocomplete="tel-national" required>
+                </span>
+              </label>
+              <div class="input-row">
+                <label class="field" for="full-name">Full name<input id="full-name" name="fullName" type="text" placeholder="Ava Patel" autocomplete="name" maxlength="80" required></label>
+                <label class="field" for="username">Username<input id="username" name="username" type="text" placeholder="avapatel" autocomplete="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" required></label>
+              </div>
+              <label class="field" for="signup-password">Password
+                <span class="password-field"><input id="signup-password" name="password" type="password" placeholder="••••••••••••" minlength="12" maxlength="64" autocomplete="new-password" required aria-describedby="password-hint"><button class="eye" type="button" data-password="signup-password" aria-label="Show password"></button></span>
+              </label>
+              <p class="hint" id="password-hint">Use 12–64 characters, including upper and lowercase letters, a number and a symbol.</p>
+              <button class="primary" type="submit"><span class="button-label">Continue</span><span class="spinner" aria-hidden="true"></span></button>
+            </div>
+            <div class="signup-step" data-page="2" hidden>
+              <h2>Complete your profile</h2>
+              <p class="step-description">One last detail and your space is ready.</p>
+              <label class="field" for="signup-email">Email address<input id="signup-email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required disabled></label>
+              <button class="primary" type="submit"><span class="button-label">Create account</span><span class="spinner" aria-hidden="true"></span></button>
+              <button type="button" class="text-button back-step" id="back-step">← Back</button>
+            </div>
+            <div class="signup-step finish" data-page="3" hidden>
+              <div class="finish-icon" aria-hidden="true">✓</div>
+              <h2>You're all set!</h2>
+              <p id="finish-message"></p>
+              <button type="button" class="primary" data-switch="login">Back to login</button>
+            </div>
+            <p class="switch-copy signup-switch">Already have an account? <button type="button" class="text-button" data-switch="login">Log in</button></p>
+            <div class="form-status" id="signup-status" role="status" aria-live="polite"></div>
+          </form>
+          <div class="signup-social">
+            <div class="separator"><span>or</span></div>
+            <button class="google" type="button" data-google="signup"><span class="google-mark" aria-hidden="true">G</span> Sign up with Google</button>
+            <p class="legal">By signing up, you agree to our<br><button type="button" class="text-button" data-dialog="privacy">Privacy policy</button> and <button type="button" class="text-button" data-dialog="terms">Terms of service</button>.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <dialog class="glass-dialog" id="dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
+    <h2 id="dialog-title"></h2>
+    <div id="dialog-content"></div>
+  </dialog>
+  <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
